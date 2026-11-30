@@ -338,9 +338,11 @@ def main() -> None:
     run_cmd.add_argument("--profile", help="Guard profile: default, coding-agent, or deployed-agent.")
     run_cmd.add_argument("target", nargs=argparse.REMAINDER, help="script.py [args]")
 
-    hook = sub.add_parser("hook", help="Coding-agent hooks that refuse repeated calls and retry storms")
+    hook = sub.add_parser("hook", help="Coding-agent hooks that refuse repeated calls, retry storms, and budget overshoots")
     hook.add_argument("host", choices=["claude-code"])
     hook.add_argument("--max-calls", type=int, help="Refuse tool calls after this many per session.")
+    hook.add_argument("--max-usd", type=float, help="Refuse tool calls after session or daily dollar estimate passes this ceiling.")
+    hook.add_argument("--daily-usd", type=float, help="Refuse tool calls after daily dollar estimate passes this ceiling.")
     change = hook.add_mutually_exclusive_group()
     change.add_argument("--install", action="store_true", help="Add hooks to .claude/settings.local.json. Previews unless --write.")
     change.add_argument("--uninstall", action="store_true", help="Remove AgentGuard hooks. Previews unless --write.")
